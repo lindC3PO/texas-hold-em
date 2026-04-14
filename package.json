@@ -1,0 +1,10 @@
+{
+  "name": "texas-hold-em",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/texasHoldEm.js",
+  "private": true,
+  "devDependencies": {
+    "jest": "^30.3.0"
+  }
+}
