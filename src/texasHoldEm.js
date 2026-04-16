@@ -21,7 +21,8 @@
  *      - also announce winning hand
  *
  */
-const querystring = require("node:querystring");
+// const querystring = require("node:querystring");
+const HIGH_CARD_HAND_TYPE = 'High Card';
 
 function evaluateCard(card) {
     // assign king the value of 13
@@ -63,21 +64,31 @@ function highestCard(hand) {
     return {card: highestCard, value: highestValue};
 }
 
-function bestHand(hand1, hand2) {
-    let highestCard1 = highestCard(hand1);
-    let highestCard2 = highestCard(hand2);
-    let winningHand;
-    let winningHighestCard;
+function determineBestHand(rawHand) {
+    return {
+        highestCard: highestCard(rawHand),
+        handType: HIGH_CARD_HAND_TYPE,
+        cards: rawHand
+    };
+}
 
-    if (highestCard1.value > highestCard2.value) {
-        winningHand = hand1;
-        winningHighestCard = highestCard1.card;
+function findBestHandWhenBothAreHighCard(bestHand1, bestHand2) {
+    if (bestHand1.highestCard.value > bestHand2.highestCard.value) {
+        return bestHand1;
     } else {
-        winningHand = hand2;
-        winningHighestCard = highestCard2.card;
+        return bestHand2;
+    }
+}
+
+function bestHand(hand1, hand2) {
+    let bestHand1 = determineBestHand(hand1);
+    let bestHand2 = determineBestHand(hand2);
+
+    if (bestHand1.handType === HIGH_CARD_HAND_TYPE && bestHand2.handType === HIGH_CARD_HAND_TYPE) {
+        return findBestHandWhenBothAreHighCard(bestHand1, bestHand2);
     }
 
-    return {handType: 'High Card', cards: winningHand, highestCard: winningHighestCard};
+    throw 'unknown hand type bro idk';
 }
 
 module.exports = {

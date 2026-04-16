@@ -1,5 +1,4 @@
-const { highestCard, evaluateCard, bestHand } = require('../src/texasHoldEm');
-
+const {highestCard, evaluateCard, bestHand} = require('../src/texasHoldEm');
 
 
 test('high card one hand', () => {
@@ -25,30 +24,38 @@ test('value is a 10', () => {
     expect(evaluateCard('10d')).toBe(10);
 });
 
+// tests below here are main end to end tests
+
 test('compare hands high card', () => {
     const hand1 = ['2h', '3d', '5s', '9c', 'kd'];
     const hand2 = ['2c', '3h', '4s', '8c', 'ah'];
 
     let actualBestHand = bestHand(hand1, hand2);
-    expect(actualBestHand.handType).toBe('High Card');
-    expect(actualBestHand.cards).toBe(hand2);
-    expect(actualBestHand.highestCard).toBe('ah');
+    let expectedHand = {
+        handType: 'High Card',
+        cards: hand2,
+        highestCard: {
+            card: 'ah',
+            value: 14
+        }
+    };
+    expect(actualBestHand).toEqual(expectedHand);
 });
 
 
-// let animal = {
-//     name: 'duck',
-//     color: 'yellow'
-// };
-//
-// let animal2 = {
-//     name: 'frog',
-//     color: 'green'
-// };
-//
-// let animals = [animal, animal2];
-// for (let i = 0; i < animals.length; i++) {
-//     console.log('The ' + animals[i].name + ' is ' + animals[i].color );
-// }
+test('Compare hands with a pair', () => {
+    const hand1 = ['2h', '2d', '5s', '9c', 'kd'];
+    const hand2 = ['2c', '3h', '4s', '8c', 'ah'];
 
-
+    let actualBestHand = bestHand(hand1, hand2);
+    let expectedHand = {
+        handType: 'Pair',
+        cards: hand1,
+        pairValue: '2',
+        highestCard: {
+            card: 'kd',
+            value: 13
+        }
+    };
+    expect(actualBestHand).toEqual(expectedHand);
+});
